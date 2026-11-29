@@ -1,4 +1,4 @@
-/* 「もしも地図」PR投稿フォーム v11（2026-11-28。v11 で資料ページ〈shiryo.html〉と実績の欄のタップを計測。このファイルは資料ページでも読み込む。v10 は 2026-11-26。v10 でメールアドレスの確認欄と、送信前の確認画面を追加。v9 で「PRの目的」「写真素材の有無」を必須に。v3 は上の3段の進み具合〈ご連絡先・PRの内容・ご確認事項〉を表示）
+/* 「もしも地図」PR投稿フォーム v12（2026-11-29。v12 で「相談」の入口〈短い相談フォーム・Instagram の DM〉と、資料ページの「共有する」を追加。v11（2026-11-28）v11 で資料ページ〈shiryo.html〉と実績の欄のタップを計測。このファイルは資料ページでも読み込む。v10 は 2026-11-26。v10 でメールアドレスの確認欄と、送信前の確認画面を追加。v9 で「PRの目的」「写真素材の有無」を必須に。v3 は上の3段の進み具合〈ご連絡先・PRの内容・ご確認事項〉を表示）
  * 書きかえるのは CONFIG の3つだけ（設定手順書を参照）。XXXX のままの所は読み込まない／送らない（試しの動き）。
  * 計測に送るのは「どの項目か」だけ。入力された文字は GA4 にも Clarity にも送らない。
  *
@@ -16,6 +16,13 @@
  *   reel_click            実績のリールを押した（Instagram が開く）  reel（iwate など）, page（form / doc）
  *   doc_view              資料ページを開いた
  *   doc_to_form           資料ページから「お申し込みフォームへ」を押した  where（bottom）
+ *   doc_share             資料ページの「この資料を共有する」  method（share＝共有の画面で送った / share_cancel / copy＝URL をコピー / show＝URL を表示）
+ *   consult_click         資料ページから「まずは相談する」を押した   where（doc_bottom）
+ *   consult_open          相談フォームを開いた         where（form＝フォームのボタン / doc_link＝資料ページから #consult で来た）
+ *   consult_dm            「Instagram の DM で相談する」を押した  where（form）
+ *   consult_field_start   相談フォームの欄に初めてさわった
+ *   consult_submit        相談を送信した               topics（cost,timing,effect,content,other のうち選んだもの）, has_message（0/1）
+ *   consult_submit_success / consult_submit_fail（reason）
  * 動きの確認：localhost や ?debug=1 で開くと、コンソールに [pr-form] の行が順に出る
  */
 (function () {
@@ -92,7 +99,7 @@
     if (clarityOn) {
       // 録画を「どこまで進んだか」で絞りこめるように、Clarity にも目印を残す
       if (name === 'field_start') window.clarity('set', 'last_field', p.step_name);
-      if (/^(form_|doc_|reel_)/.test(name)) window.clarity('event', name);
+      if (/^(form_|doc_|reel_|consult_)/.test(name)) window.clarity('event', name);
       if (name === 'field_error') window.clarity('event', 'field_error_' + p.field_name);
     }
   }
@@ -112,6 +119,25 @@
     if (a.getAttribute('data-reel')) p.reel = a.getAttribute('data-reel');
     track(a.getAttribute('data-track'), p);
   });
+  // ------------------------------------------------------------ v12：資料ページの「この資料を共有する」（社内で回してもらう用。共有先で開くと src=share になる）
+  var shareBtn = document.getElementById('doc-share');
+  if (shareBtn) shareBtn.addEventListener('click', function () {
+    var url = location.origin + location.pathname + '?src=share';
+    var msg = document.getElementById('share-msg');
+    var say = function (t) { if (msg) msg.textContent = t; };
+    function showUrl() { say('この資料の URL：' + url); track('doc_share', { method: 'show' }); }
+    function copy() {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(function () { say('URL をコピーしました。メールやチャットに貼り付けてお送りください。'); track('doc_share', { method: 'copy' }); }, showUrl);
+      } else showUrl();
+    }
+    if (navigator.share) {
+      navigator.share({ title: '「もしも地図」PR投稿のご案内', url: url })
+        .then(function () { track('doc_share', { method: 'share' }); })
+        .catch(function (e) { if (e && e.name === 'AbortError') track('doc_share', { method: 'share_cancel' }); else copy(); });
+    } else copy();
+  });
+
   // 資料ページ（フォームが無いページ）は、ここまでで終わり
   if (!form) { track('doc_view', {}); return; }
 
@@ -288,6 +314,70 @@
       .then(function (r) { if (!r.ok) throw new Error('http_' + r.status); return r.json(); })
       .then(function (j) { clearTimeout(timer); if (!j || !j.ok) throw new Error((j && j.error) || 'bad_response'); })
       .catch(function (e) { clearTimeout(timer); throw (e && e.name === 'AbortError') ? new Error('timeout') : e; });
+  }
+
+  // ------------------------------------------------------------ v12：相談フォーム（お名前・メール・聞きたいこと・ご相談内容。確認画面なしで送る）
+  var cForm = document.getElementById('consult-form');
+  var cOpen = document.getElementById('cs-open');
+  var cDone = document.getElementById('consult-done');
+  var cSending = false, cStarted = false;
+  function openConsult(where) {
+    if (!cForm.hidden) return;
+    cForm.hidden = false; cOpen.hidden = true;
+    if (where) track('consult_open', { where: where });   // フォームのボタンは data-track で送るので、ここでは送らない
+  }
+  cOpen.addEventListener('click', function () { openConsult(null); });
+  if (location.hash === '#consult') {
+    openConsult('doc_link');
+    setTimeout(function () { document.getElementById('consult').scrollIntoView({ block: 'start' }); }, 60);
+  }
+  cForm.addEventListener('focusin', function () { if (!cStarted) { cStarted = true; track('consult_field_start', {}); } });
+  function cErr(f, t) {
+    var q = cForm.querySelector('[data-cfield="' + f + '"]'), e = document.getElementById('ce-' + f);
+    q.classList.toggle('has-err', !!t); e.textContent = t || '';
+  }
+  cForm.addEventListener('input', function (ev) {
+    var q = ev.target.closest && ev.target.closest('[data-cfield]');
+    if (q && q.classList.contains('has-err')) cErr(q.getAttribute('data-cfield'), '');
+  });
+  cForm.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    if (cSending) return;
+    var name = cForm.elements.name.value.trim(), email = cForm.elements.email.value.trim();
+    var bad = false;
+    cErr('name', name ? '' : MSG.required); if (!name) bad = true;
+    var et = !email ? MSG.required : (EMAIL_RE.test(email) ? '' : MSG.format);
+    cErr('email', et); if (et) bad = true;
+    if (bad) { (name ? cForm.elements.email : cForm.elements.name).focus(); return; }
+
+    var boxes = Array.prototype.filter.call(cForm.querySelectorAll('input[name="topics"]'), function (c) { return c.checked; });
+    var message = cForm.elements.message.value.trim();
+    var data = {
+      kind: 'consult', name: name, email: email,
+      topics: boxes.map(function (c) { return c.value; }).join(' / '),
+      message: message, src: SRC, website: cForm.elements.website.value, page: location.origin + location.pathname
+    };
+    // 計測に送るのは「どれを選んだか」と「書いたかどうか」だけ（お名前・メール・文章は送らない）
+    track('consult_submit', { topics: boxes.map(function (c) { return c.getAttribute('data-code'); }).join(',') || 'none', has_message: message ? 1 : 0 });
+    if (data.website) { consultDone(); return; }
+
+    var btn = document.getElementById('cs-submit'), label = document.getElementById('cs-submit-label'), eSub = document.getElementById('ce-submit');
+    eSub.textContent = '';
+    cSending = true; btn.disabled = true; label.textContent = '送信しています…';
+    send(data).then(function () {
+      track('consult_submit_success', {});
+      consultDone();
+    }).catch(function (err) {
+      track('consult_submit_fail', { reason: ((err && err.message) || 'unknown').slice(0, 60) });
+      eSub.innerHTML = '送信できませんでした。お手数ですが、<a href="https://ig.me/m/moshimo_chizu" target="_blank" rel="noopener">Instagram の DM</a> からご相談ください。';
+    }).then(function () {
+      cSending = false; btn.disabled = false; label.textContent = '相談を送信する';
+    });
+  });
+  function consultDone() {
+    cForm.hidden = true; document.getElementById('cs-actions').hidden = true;
+    cDone.hidden = false; cDone.focus({ preventScroll: true });
+    cDone.scrollIntoView({ block: 'center' });
   }
 
   function done() {

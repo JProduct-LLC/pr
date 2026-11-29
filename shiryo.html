@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- 「もしも地図」PR投稿のご案内（資料ページ）v1　2026-11-28
+<!-- 「もしも地図」PR投稿のご案内（資料ページ）v1　2026-11-28。v5（2026-11-29）：PR資料 v24 と同じ数字（11-29）に。6本目を小さい日本→山梨（5番目に）。v4（2026-11-29）：一番下に「まずは相談する（無料）」（フォームの相談の枠へ）と「この資料を共有する」を追加
      PR資料 v23（outputs/sponsor_prep/05_PR投稿のご案内_v23、work/sponsor_prep/sheet23.html）のウェブ版。中身・色は v23 と同じ。v3（2026-11-28）で月間の再生数・リーチをアプリのダッシュボード〈30日間、閲覧数 12,379,920・閲覧者 5,096,849〉に。v2（2026-11-28）で数字を 11-28 の Instagram インサイト〈ウェブ版のプロフェッショナルダッシュボード、過去30日〉に更新。フォロワー属性はウェブ版に画面が無いので 11-23 のまま
      お申し込みフォーム（index.html）の「はじめにご覧ください」から来る。計測は form.js（このページでは doc_view・doc_to_form・reel_click を送る） -->
 <html lang="ja">
@@ -101,6 +101,11 @@ h2 small { font-size: 11px; font-weight: 400; color: var(--sub); margin-left: 8p
 .cta a:hover { background: #2a3038 }
 .cta a svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round }
 .cta p { margin-top: 10px; font-size: 13px; color: var(--sub) }
+/* v4：相談・共有のボタン（お申し込みより一段弱く、白地に枠） */
+.cta-sub { margin-top: 22px; display: flex; justify-content: center; gap: 12px }
+.cta .cta-sub .sub { display: inline-flex; align-items: center; justify-content: center; min-width: 220px; height: 50px; padding: 0 24px; border-radius: 6px; background: #fff; color: var(--ink); border: 1.5px solid var(--ink); font: inherit; font-size: 15px; font-weight: 800; letter-spacing: .04em; text-decoration: none; cursor: pointer; transition: background .2s }
+.cta .cta-sub .sub:hover { background: #f3f3f6 }
+.cta .share-msg { min-height: 1.6em; margin-top: 10px; font-weight: 700; color: var(--txt) }
 .foot { margin-top: 26px; display: flex; align-items: baseline; justify-content: space-between; gap: 16px; font-size: 13px }
 .foot b { font-weight: 800; margin-right: 10px }
 .foot .r { font-size: 11.5px; color: var(--sub); white-space: nowrap }
@@ -150,6 +155,8 @@ h2 small { font-size: 11px; font-weight: 400; color: var(--sub); margin-left: 8p
   .rules li, .rules li:first-child { padding: 0 10px 0 12px; border-left: 2px solid var(--line) }
   .rules br { display: none }
   .cta a { min-width: 0; width: 100%; height: 56px; font-size: 15px }
+  .cta-sub { flex-direction: column; gap: 10px }
+  .cta .cta-sub .sub { width: 100%; min-width: 0; height: 50px; font-size: 14px }
   .foot { flex-direction: column; gap: 6px; font-size: 12.5px }
 }
 </style>
@@ -164,25 +171,25 @@ h2 small { font-size: 11px; font-weight: 400; color: var(--sub); margin-left: 8p
   <section class="hero">
     <div>
       <h1>あなたのお店や町を、<br><em>30秒の地図動画</em>でPRします。</h1>
-      <p class="lead">月間<b>1,237万回</b>再生の Instagram アカウント「もしも地図」で、お店や地域を紹介するリール動画を1本投稿します。</p>
+      <p class="lead">月間<b>1,330万回</b>再生の Instagram アカウント「もしも地図」で、お店や地域を紹介するリール動画を1本投稿します。</p>
     </div>
     <div class="cost"><div class="in"><div class="k">PR投稿　1本</div><div class="big"><b>3</b><span>万円</span></div><div class="t">税込 ／ 1万回再生保証つき</div></div></div>
   </section>
 
   <ul class="reels">
-    <li class="reel"><a href="https://www.instagram.com/reel/DgMI2AjCwnR/" target="_blank" rel="noopener" data-track="reel_click" data-reel="iwate"><img src="img/iwate.jpg" alt="岩手県がデカすぎる" width="360" height="640" loading="lazy"><b>334.6<i>万</i><small>回</small></b></a></li>
-    <li class="reel"><a href="https://www.instagram.com/reel/Df8nkQri0rJ/" target="_blank" rel="noopener" data-track="reel_click" data-reel="suki"><img src="img/suki.jpg" alt="47都道府県の方言で「好き」" width="360" height="640" loading="lazy"><b>126.7<i>万</i><small>回</small></b></a></li>
-    <li class="reel"><a href="https://www.instagram.com/reel/Df67IrRhSmD/" target="_blank" rel="noopener" data-track="reel_click" data-reel="santa"><img src="img/santa.jpg" alt="サンタは日本をどう回る？" width="360" height="640" loading="lazy"><b>112.2<i>万</i><small>回</small></b></a></li>
-    <li class="reel"><a href="https://www.instagram.com/reel/DfwlUwfTBtY/" target="_blank" rel="noopener" data-track="reel_click" data-reel="shimanami"><img src="img/shimanami.jpg" alt="もしも自転車で海をわたったら？" width="360" height="640" loading="lazy"><b>88.4<i>万</i><small>回</small></b></a></li>
-    <li class="reel"><a href="https://www.instagram.com/reel/Dfvz_LKTSeu/" target="_blank" rel="noopener" data-track="reel_click" data-reel="hokkaido"><img src="img/hokkaido.jpg" alt="もしも北海道を本州に重ねたら" width="360" height="640" loading="lazy"><b>74.3<i>万</i><small>回</small></b></a></li>
-    <li class="reel"><a href="https://www.instagram.com/reel/DgHFYhcvwI4/" target="_blank" rel="noopener" data-track="reel_click" data-reel="chiisai"><img src="img/chiisai.jpg" alt="日本の中に小さい日本" width="360" height="640" loading="lazy"><b>64.3<i>万</i><small>回</small></b></a></li>
+    <li class="reel"><a href="https://www.instagram.com/reel/DgMI2AjCwnR/" target="_blank" rel="noopener" data-track="reel_click" data-reel="iwate"><img src="img/iwate.jpg" alt="岩手県がデカすぎる" width="360" height="640" loading="lazy"><b>368.1<i>万</i><small>回</small></b></a></li>
+    <li class="reel"><a href="https://www.instagram.com/reel/Df8nkQri0rJ/" target="_blank" rel="noopener" data-track="reel_click" data-reel="suki"><img src="img/suki.jpg" alt="47都道府県の方言で「好き」" width="360" height="640" loading="lazy"><b>132.9<i>万</i><small>回</small></b></a></li>
+    <li class="reel"><a href="https://www.instagram.com/reel/Df67IrRhSmD/" target="_blank" rel="noopener" data-track="reel_click" data-reel="santa"><img src="img/santa.jpg" alt="サンタは日本をどう回る？" width="360" height="640" loading="lazy"><b>123.9<i>万</i><small>回</small></b></a></li>
+    <li class="reel"><a href="https://www.instagram.com/reel/DfwlUwfTBtY/" target="_blank" rel="noopener" data-track="reel_click" data-reel="shimanami"><img src="img/shimanami.jpg" alt="もしも自転車で海をわたったら？" width="360" height="640" loading="lazy"><b>93.8<i>万</i><small>回</small></b></a></li>
+    <li class="reel"><a href="https://www.instagram.com/reel/DgSEze4ztYy/" target="_blank" rel="noopener" data-track="reel_click" data-reel="yamanashi"><img src="img/yamanashi.jpg" alt="山梨県が、山に囲まれすぎている" width="360" height="640" loading="lazy"><b>85.0<i>万</i><small>回</small></b></a></li>
+    <li class="reel"><a href="https://www.instagram.com/reel/Dfvz_LKTSeu/" target="_blank" rel="noopener" data-track="reel_click" data-reel="hokkaido"><img src="img/hokkaido.jpg" alt="もしも北海道を本州に重ねたら" width="360" height="640" loading="lazy"><b>75.6<i>万</i><small>回</small></b></a></li>
   </ul>
   <p class="note">過去の投稿実績（Instagram での再生回数）。いずれも通常の投稿で、PR投稿ではありません。画像を押すと、実際の投稿をご覧いただけます。</p>
 
   <ul class="nums">
-    <li class="num"><b>1,237<i>万</i><small>回</small></b><span>月間再生数（直近30日）</span></li>
-    <li class="num"><b>509<i>万</i></b><span>月間リーチ（アカウント数）</span></li>
-    <li class="num"><b>334<i>万</i><small>回</small></b><span>1投稿あたりの最高再生数</span></li>
+    <li class="num"><b>1,330<i>万</i><small>回</small></b><span>月間再生数（直近30日）</span></li>
+    <li class="num"><b>536<i>万</i></b><span>月間リーチ（アカウント数）</span></li>
+    <li class="num"><b>368<i>万</i><small>回</small></b><span>1投稿あたりの最高再生数</span></li>
   </ul>
 
   <div class="cols">
@@ -239,13 +246,18 @@ h2 small { font-size: 11px; font-weight: 400; color: var(--sub); margin-left: 8p
   <div class="cta">
     <a href="./#s1" data-track="doc_to_form" data-where="bottom">お申し込みフォームへ<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     <p>お支払いは、仮動画をご確認いただいた後です。それまで費用は発生しません。</p>
+    <div class="cta-sub">
+      <a class="sub" href="./#consult" data-track="consult_click" data-where="doc_bottom">まずは相談する（無料）</a>
+      <button type="button" class="sub" id="doc-share">この資料を共有する</button>
+    </div>
+    <p class="share-msg" id="share-msg" role="status"></p>
   </div>
 
   <footer class="foot">
     <div><b>お問い合わせ</b>Instagram @moshimo_chizu の DM、またはお申し込みフォームより</div>
-    <div class="r">数値は2026年11月28日時点（フォロワー属性は11月23日時点）</div>
+    <div class="r">数値は2026年11月29日時点（フォロワー属性は11月23日時点）</div>
   </footer>
 </main>
-<script src="form.js"></script>
+<script src="form.js?v=16"></script>
 </body>
 </html>

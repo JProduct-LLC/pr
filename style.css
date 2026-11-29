@@ -1,4 +1,4 @@
-/* 「もしも地図」PR投稿フォーム v11（上に「はじめにご覧ください」の資料への案内と、実績の欄）。v10（メールの確認欄・送信前の確認画面）。v8（角の丸みをさらに少し控えめに）。v7（角の丸みを控えめに・テキストエリアは大きさ固定・入力例を表示）。v6（アクセントを背景 #e5ebf1 に合う青 #2b5fb4 に・入力欄の字も小さく・スマホは余白を広く）。v5（背景は #e5ebf1 の一色・PC の要点の帯を2列に・スマホは本文14pxで全体に小さく）。v4（色を Instagram 風からアイコンの色に変更：森の緑・空の灰青。グラデーションは使わない）。もとは v3：組み方はユーザーの参考画像（上下2色の背景＋やわらかい球＋白いカード＋3段の進み具合＋2列の入力欄＋中央の丸い送信ボタン）、
+/* 「もしも地図」PR投稿フォーム v15（料金の下に「相談」の枠：短い相談フォーム＋Instagram の DM）。v11（上に「はじめにご覧ください」の資料への案内と、実績の欄）。v10（メールの確認欄・送信前の確認画面）。v8（角の丸みをさらに少し控えめに）。v7（角の丸みを控えめに・テキストエリアは大きさ固定・入力例を表示）。v6（アクセントを背景 #e5ebf1 に合う青 #2b5fb4 に・入力欄の字も小さく・スマホは余白を広く）。v5（背景は #e5ebf1 の一色・PC の要点の帯を2列に・スマホは本文14pxで全体に小さく）。v4（色を Instagram 風からアイコンの色に変更：森の緑・空の灰青。グラデーションは使わない）。もとは v3：組み方はユーザーの参考画像（上下2色の背景＋やわらかい球＋白いカード＋3段の進み具合＋2列の入力欄＋中央の丸い送信ボタン）、
    色は PR資料（work/sponsor_prep/sheet21.html）のまま：むらさき #6d3fc0、Instagram 風のグラデーション、淡いグラデーション */
 :root {
   --ink: #0f1419; --sub: #5b6270; --label: #2a2f37; --line: #e6e8ec; --txt: #2b5fb4; --err: #c0264b;
@@ -6,6 +6,7 @@
   --main: #2b5fb4; --main-dk: #224d93; --sky: #e5ebf1; --slate: #5d7389;
 }
 * { box-sizing: border-box; margin: 0; padding: 0 }
+[hidden] { display: none !important }
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: 96px }
 body { font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif; font-weight: 400; color: var(--ink); background: var(--sky); font-size: 16px; line-height: 1.75; font-feature-settings: "palt"; -webkit-font-smoothing: antialiased; min-height: 100vh; overflow-x: hidden }
 
@@ -67,6 +68,29 @@ h1 { font-size: 26px; font-weight: 800; line-height: 1.45; letter-spacing: .02em
 .reels b i { font-style: normal; font-size: 13px }
 .reels b small { font-size: 10px }
 .proof-note { margin-top: 9px; font-size: 12px; line-height: 1.6; color: var(--sub) }
+
+/* ---------- v15：お申し込みの前の「相談」の枠 */
+.consult { margin-top: 26px; padding: 24px 28px 26px; border: 1.5px solid var(--main); border-radius: 8px; text-align: left; scroll-margin-top: 16px }
+.cs-tag { font-size: 13px; font-weight: 800; color: var(--txt); letter-spacing: .06em }
+.cs-h { margin-top: 4px; font-size: 21px; font-weight: 800; line-height: 1.45; letter-spacing: .02em }
+.cs-h .nw, .nw { white-space: nowrap }
+.cs-desc { margin-top: 8px; font-size: 14px; line-height: 1.75; color: #3a4048; word-break: auto-phrase }
+.cs-actions { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 12px }
+.cs-actions .cs-open { min-width: 0; height: 48px; padding: 0 26px; font-size: 15px; letter-spacing: .06em; box-shadow: none }
+.cs-dm { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 48px; padding: 0 22px; border: 1.5px solid var(--main); border-radius: 6px; background: #fff; color: var(--txt); font-size: 15px; font-weight: 800; letter-spacing: .02em; white-space: nowrap; text-decoration: none; transition: background-color .15s }
+.cs-dm:hover { background: #f2f6fc }
+.cs-dm svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2 }
+#consult-form { margin-top: 6px }
+#consult-form .grid { margin-top: 10px }
+.topics { display: flex; flex-wrap: wrap; gap: 0 22px; margin-top: 4px }
+.topics .check { padding: 7px 0; font-weight: 500 }
+.topics .check + .check { border-top: 0 }
+.cs-send { margin-top: 22px }
+.cs-send button { min-width: 220px; height: 50px }
+.cs-send .err { line-height: 1.7; margin-top: 10px }
+.cs-done { margin-top: 16px; padding: 16px 18px; background: var(--panel); border-radius: 6px; outline: none }
+.cs-done b { font-size: 16px; font-weight: 800 }
+.cs-done p { margin-top: 4px; font-size: 14px; color: #3a4048 }
 
 /* ---------- 3段の進み具合（上にくっつく） */
 .steps { position: sticky; top: 0; z-index: 5; list-style: none; display: flex; justify-content: center; margin: 26px -52px 0; padding: 14px 20px 12px; background: rgba(255,255,255,.96); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); border-bottom: 1px solid var(--line) }
@@ -208,6 +232,16 @@ button.ghost:hover { background: #f2f6fc; box-shadow: none; transform: none }
   .reels b { font-size: 15px; margin-top: 5px }
   .reels b i { font-size: 12px }
   .proof-note { font-size: 11.5px }
+  .consult { margin-top: 22px; padding: 18px 16px 20px }
+  .cs-tag { font-size: 12px }
+  .cs-h { font-size: 18px }
+  .cs-desc { font-size: 13px; line-height: 1.7 }
+  .cs-actions { flex-direction: column; gap: 10px; margin-top: 14px }
+  .cs-actions .cs-open, .cs-dm { width: 100%; height: 46px; font-size: 14px }
+  .topics { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px }
+  .cs-send button { width: 100%; min-width: 0 }
+  .cs-done b { font-size: 15px }
+  .cs-done p { font-size: 13px }
   .steps { margin: 26px -20px 0; padding: 12px 4px 11px }
   .steps li { width: 33.3% }
   .steps li + li::before { top: 11px }

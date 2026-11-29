@@ -1,7 +1,7 @@
 <!doctype html>
 <!-- 「もしも地図」PR投稿 お申し込みフォーム v3（2026-11-26）
      Google フォーム https://forms.gle/fiJJjuhbwCjKRzpf7 と同じ中身の自前ページ。
-     v13（2026-11-28）：月間の再生数・リーチをアプリのダッシュボードの数字に。v12（2026-11-28）：実績の数字を 11-28 の Instagram インサイトに更新。v11（2026-11-28）：冒頭に「はじめにご覧ください」の資料ページ（shiryo.html）への案内と、これまでの実績（数字3つ・リール6本）を追加。v10：メールアドレスの確認欄と、送信前の確認画面を追加。v9：「PRの目的」「写真素材の有無」を必須に。v8：角の丸みをさらに少し控えめに。v7：角の丸みを控えめに・テキストエリアの大きさ固定・入力例を表示。v6：アクセントを青に・入力欄の字を小さく（iPhone の入力時の拡大は maximum-scale=1 で止める。指での拡大は iOS では効く）・スマホの余白を広く。v5：背景を一色・PC の要点を2列・スマホの字を小さく。v4：色をアイコンの緑と灰青に（ユーザー「色味は Instagram に寄せるのはやめて」）。v3：ユーザーの参考画像（2色の背景＋白いカード＋上の3段の進み具合＋2列の入力欄）の組み方に寄せた。色は PR資料のまま
+     v16（2026-11-29）：実績を 11-29 の Instagram インサイト（過去30日）に：月間再生 1,330万回・リーチ 536万・最高 368万回。リールの6本目「日本の中に小さい日本」を外し「山梨県が、山に囲まれすぎている」（85.0万回、5番目）を入れた。v15（2026-11-29）：料金の下に「まずはご相談だけでも承ります（無料）」の枠（短い相談フォーム＋Instagram の DM）を追加。読み込みの印を ?v=15 に。v14（2026-11-28）：Instagram のアプリ内ブラウザーが古い style.css を使いつづけて崩れたので、style.css と form.js の読み込みに ?v=14 をつけた（直すたびに数字を上げる）。v13（2026-11-28）：月間の再生数・リーチをアプリのダッシュボードの数字に。v12（2026-11-28）：実績の数字を 11-28 の Instagram インサイトに更新。v11（2026-11-28）：冒頭に「はじめにご覧ください」の資料ページ（shiryo.html）への案内と、これまでの実績（数字3つ・リール6本）を追加。v10：メールアドレスの確認欄と、送信前の確認画面を追加。v9：「PRの目的」「写真素材の有無」を必須に。v8：角の丸みをさらに少し控えめに。v7：角の丸みを控えめに・テキストエリアの大きさ固定・入力例を表示。v6：アクセントを青に・入力欄の字を小さく（iPhone の入力時の拡大は maximum-scale=1 で止める。指での拡大は iOS では効く）・スマホの余白を広く。v5：背景を一色・PC の要点を2列・スマホの字を小さく。v4：色をアイコンの緑と灰青に（ユーザー「色味は Instagram に寄せるのはやめて」）。v3：ユーザーの参考画像（2色の背景＋白いカード＋上の3段の進み具合＋2列の入力欄）の組み方に寄せた。色は PR資料のまま
      設定（GA4 の測定 ID・Clarity のプロジェクト ID・送信先）は form.js の CONFIG だけを書きかえる -->
 <html lang="ja">
 <head>
@@ -12,7 +12,7 @@
 <title>「もしも地図」PR投稿　お申し込みフォーム</title>
 <meta name="description" content="Instagram アカウント「もしも地図」のPR投稿のお申し込みフォームです。">
 <link rel="icon" href="icon.jpg">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=16">
 </head>
 <body>
 
@@ -39,19 +39,19 @@
     <div class="proof">
       <h2 class="proof-h">これまでの実績</h2>
       <ul class="kpi">
-        <li><b>1,237<i>万</i><small>回</small></b><span>月間再生数（直近30日）</span></li>
-        <li><b>509<i>万</i></b><span>月間リーチ（アカウント数）</span></li>
-        <li><b>334<i>万</i><small>回</small></b><span>1投稿あたりの最高再生数</span></li>
+        <li><b>1,330<i>万</i><small>回</small></b><span>月間再生数（直近30日）</span></li>
+        <li><b>536<i>万</i></b><span>月間リーチ（アカウント数）</span></li>
+        <li><b>368<i>万</i><small>回</small></b><span>1投稿あたりの最高再生数</span></li>
       </ul>
       <ul class="reels">
-        <li><a href="https://www.instagram.com/reel/DgMI2AjCwnR/" target="_blank" rel="noopener" data-track="reel_click" data-reel="iwate"><img src="img/iwate.jpg" alt="岩手県がデカすぎる" width="360" height="640" loading="lazy"><b>334.6<i>万</i><small>回</small></b></a></li>
-        <li><a href="https://www.instagram.com/reel/Df8nkQri0rJ/" target="_blank" rel="noopener" data-track="reel_click" data-reel="suki"><img src="img/suki.jpg" alt="47都道府県の方言で「好き」" width="360" height="640" loading="lazy"><b>126.7<i>万</i><small>回</small></b></a></li>
-        <li><a href="https://www.instagram.com/reel/Df67IrRhSmD/" target="_blank" rel="noopener" data-track="reel_click" data-reel="santa"><img src="img/santa.jpg" alt="サンタは日本をどう回る？" width="360" height="640" loading="lazy"><b>112.2<i>万</i><small>回</small></b></a></li>
-        <li><a href="https://www.instagram.com/reel/DfwlUwfTBtY/" target="_blank" rel="noopener" data-track="reel_click" data-reel="shimanami"><img src="img/shimanami.jpg" alt="もしも自転車で海をわたったら？" width="360" height="640" loading="lazy"><b>88.4<i>万</i><small>回</small></b></a></li>
-        <li><a href="https://www.instagram.com/reel/Dfvz_LKTSeu/" target="_blank" rel="noopener" data-track="reel_click" data-reel="hokkaido"><img src="img/hokkaido.jpg" alt="もしも北海道を本州に重ねたら" width="360" height="640" loading="lazy"><b>74.3<i>万</i><small>回</small></b></a></li>
-        <li><a href="https://www.instagram.com/reel/DgHFYhcvwI4/" target="_blank" rel="noopener" data-track="reel_click" data-reel="chiisai"><img src="img/chiisai.jpg" alt="日本の中に小さい日本" width="360" height="640" loading="lazy"><b>64.3<i>万</i><small>回</small></b></a></li>
+        <li><a href="https://www.instagram.com/reel/DgMI2AjCwnR/" target="_blank" rel="noopener" data-track="reel_click" data-reel="iwate"><img src="img/iwate.jpg" alt="岩手県がデカすぎる" width="360" height="640" loading="lazy"><b>368.1<i>万</i><small>回</small></b></a></li>
+        <li><a href="https://www.instagram.com/reel/Df8nkQri0rJ/" target="_blank" rel="noopener" data-track="reel_click" data-reel="suki"><img src="img/suki.jpg" alt="47都道府県の方言で「好き」" width="360" height="640" loading="lazy"><b>132.9<i>万</i><small>回</small></b></a></li>
+        <li><a href="https://www.instagram.com/reel/Df67IrRhSmD/" target="_blank" rel="noopener" data-track="reel_click" data-reel="santa"><img src="img/santa.jpg" alt="サンタは日本をどう回る？" width="360" height="640" loading="lazy"><b>123.9<i>万</i><small>回</small></b></a></li>
+        <li><a href="https://www.instagram.com/reel/DfwlUwfTBtY/" target="_blank" rel="noopener" data-track="reel_click" data-reel="shimanami"><img src="img/shimanami.jpg" alt="もしも自転車で海をわたったら？" width="360" height="640" loading="lazy"><b>93.8<i>万</i><small>回</small></b></a></li>
+        <li><a href="https://www.instagram.com/reel/DgSEze4ztYy/" target="_blank" rel="noopener" data-track="reel_click" data-reel="yamanashi"><img src="img/yamanashi.jpg" alt="山梨県が、山に囲まれすぎている" width="360" height="640" loading="lazy"><b>85.0<i>万</i><small>回</small></b></a></li>
+        <li><a href="https://www.instagram.com/reel/Dfvz_LKTSeu/" target="_blank" rel="noopener" data-track="reel_click" data-reel="hokkaido"><img src="img/hokkaido.jpg" alt="もしも北海道を本州に重ねたら" width="360" height="640" loading="lazy"><b>75.6<i>万</i><small>回</small></b></a></li>
       </ul>
-      <p class="proof-note">Instagram での再生回数（2026年11月28日時点）。いずれも通常の投稿で、PR投稿ではありません。画像を押すと実際の投稿が開きます。</p>
+      <p class="proof-note">Instagram での再生回数（2026年11月29日時点）。いずれも通常の投稿で、PR投稿ではありません。画像を押すと実際の投稿が開きます。</p>
     </div>
 
     <ul class="facts">
@@ -60,6 +60,56 @@
       <li><span class="k">再生保証</span><span class="v">投稿後30日間の再生数が1万回に満たない場合は、無料でもう1本投稿します。</span></li>
     </ul>
     <p class="after">お申し込み後、2〜3日以内にご連絡いたします。<br>※ご記入いただいた情報は、本件のご連絡にのみ使用いたします。</p>
+
+    <!-- v15：お申し込みの前の「相談」の入口（短いフォーム ＋ Instagram の DM） -->
+    <div class="consult" id="consult">
+      <p class="cs-tag">お申し込みの前に</p>
+      <h2 class="cs-h">まずはご相談だけでも<span class="nw">承ります（無料）</span></h2>
+      <p class="cs-desc">費用・時期・内容など、気になる点をお気軽にお尋ねください。ご相談のみで費用が発生することはありません。</p>
+      <div class="cs-actions" id="cs-actions">
+        <button type="button" class="cs-open" id="cs-open" data-track="consult_open" data-where="form">相談フォームを開く</button>
+        <a class="cs-dm" href="https://ig.me/m/moshimo_chizu" target="_blank" rel="noopener" data-track="consult_dm" data-where="form"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6"/></svg>Instagram の DM で相談する</a>
+      </div>
+
+      <form id="consult-form" hidden novalidate>
+        <div class="grid">
+          <div class="q" data-cfield="name">
+            <label for="c-name">お名前（会社名・店舗名でも可）<span class="req">必須</span></label>
+            <input id="c-name" name="name" type="text" autocomplete="name" placeholder="例：〇〇商店 山田">
+            <p class="err" id="ce-name"></p>
+          </div>
+          <div class="q" data-cfield="email">
+            <label for="c-email">メールアドレス<span class="req">必須</span></label>
+            <input id="c-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="例：info@example.com">
+            <p class="err" id="ce-email"></p>
+          </div>
+          <fieldset class="q full" data-cfield="topics">
+            <legend>お聞きになりたいこと（複数選択可）</legend>
+            <div class="topics">
+              <label class="check"><input type="checkbox" name="topics" value="費用・お支払い" data-code="cost"><i></i><span>費用・お支払い</span></label>
+              <label class="check"><input type="checkbox" name="topics" value="投稿の時期" data-code="timing"><i></i><span>投稿の時期</span></label>
+              <label class="check"><input type="checkbox" name="topics" value="効果・再生数" data-code="effect"><i></i><span>効果・再生数</span></label>
+              <label class="check"><input type="checkbox" name="topics" value="動画の内容" data-code="content"><i></i><span>動画の内容</span></label>
+              <label class="check"><input type="checkbox" name="topics" value="その他" data-code="other"><i></i><span>その他</span></label>
+            </div>
+          </fieldset>
+          <div class="q full" data-cfield="message">
+            <label for="c-message">ご相談内容（任意）</label>
+            <textarea id="c-message" name="message" rows="3" placeholder="例：〇〇市の観光PRを検討しています。12月中の投稿は可能でしょうか。"></textarea>
+          </div>
+        </div>
+        <div class="hp" aria-hidden="true"><label>空欄のままにしてください<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+        <div class="cs-send">
+          <button type="submit" id="cs-submit"><span id="cs-submit-label">相談を送信する</span></button>
+          <p class="err" id="ce-submit" role="alert"></p>
+        </div>
+      </form>
+
+      <div class="cs-done" id="consult-done" hidden tabindex="-1">
+        <b>ご相談ありがとうございます。</b>
+        <p>2〜3日以内に、ご記入のメールアドレス宛てにご連絡いたします。</p>
+      </div>
+    </div>
   </section>
 
   <ol class="steps" id="steps" aria-label="入力の進み具合">
@@ -187,6 +237,6 @@
   <p>このページでは、使いやすさの改善のために Google アナリティクスと Microsoft Clarity を利用しています。ご記入の内容がこれらに送られることはありません。</p>
   <p class="c">© もしも地図</p>
 </footer>
-<script src="form.js"></script>
+<script src="form.js?v=16"></script>
 </body>
 </html>
