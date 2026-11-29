@@ -1,4 +1,4 @@
-/* 「もしも地図」PR投稿フォーム v15（料金の下に「相談」の枠：短い相談フォーム＋Instagram の DM）。v11（上に「はじめにご覧ください」の資料への案内と、実績の欄）。v10（メールの確認欄・送信前の確認画面）。v8（角の丸みをさらに少し控えめに）。v7（角の丸みを控えめに・テキストエリアは大きさ固定・入力例を表示）。v6（アクセントを背景 #e5ebf1 に合う青 #2b5fb4 に・入力欄の字も小さく・スマホは余白を広く）。v5（背景は #e5ebf1 の一色・PC の要点の帯を2列に・スマホは本文14pxで全体に小さく）。v4（色を Instagram 風からアイコンの色に変更：森の緑・空の灰青。グラデーションは使わない）。もとは v3：組み方はユーザーの参考画像（上下2色の背景＋やわらかい球＋白いカード＋3段の進み具合＋2列の入力欄＋中央の丸い送信ボタン）、
+/* 「もしも地図」PR投稿フォーム v17（DM の案内の行）。v15（料金の下に「相談」の枠：短い相談フォーム＋Instagram の DM）。v11（上に「はじめにご覧ください」の資料への案内と、実績の欄）。v10（メールの確認欄・送信前の確認画面）。v8（角の丸みをさらに少し控えめに）。v7（角の丸みを控えめに・テキストエリアは大きさ固定・入力例を表示）。v6（アクセントを背景 #e5ebf1 に合う青 #2b5fb4 に・入力欄の字も小さく・スマホは余白を広く）。v5（背景は #e5ebf1 の一色・PC の要点の帯を2列に・スマホは本文14pxで全体に小さく）。v4（色を Instagram 風からアイコンの色に変更：森の緑・空の灰青。グラデーションは使わない）。もとは v3：組み方はユーザーの参考画像（上下2色の背景＋やわらかい球＋白いカード＋3段の進み具合＋2列の入力欄＋中央の丸い送信ボタン）、
    色は PR資料（work/sponsor_prep/sheet21.html）のまま：むらさき #6d3fc0、Instagram 風のグラデーション、淡いグラデーション */
 :root {
   --ink: #0f1419; --sub: #5b6270; --label: #2a2f37; --line: #e6e8ec; --txt: #2b5fb4; --err: #c0264b;
@@ -79,6 +79,7 @@ h1 { font-size: 26px; font-weight: 800; line-height: 1.45; letter-spacing: .02em
 .cs-actions .cs-open { min-width: 0; height: 48px; padding: 0 26px; font-size: 15px; letter-spacing: .06em; box-shadow: none }
 .cs-dm { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 48px; padding: 0 22px; border: 1.5px solid var(--main); border-radius: 6px; background: #fff; color: var(--txt); font-size: 15px; font-weight: 800; letter-spacing: .02em; white-space: nowrap; text-decoration: none; transition: background-color .15s }
 .cs-dm:hover { background: #f2f6fc }
+.cs-dm-note { flex-basis: 100%; margin-top: -4px; word-break: auto-phrase; font-size: 13px; line-height: 1.6; color: var(--sub) }
 .cs-dm svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2 }
 #consult-form { margin-top: 6px }
 #consult-form .grid { margin-top: 10px }

@@ -1,4 +1,4 @@
-/* 「もしも地図」PR投稿フォーム v12（2026-11-29。v12 で「相談」の入口〈短い相談フォーム・Instagram の DM〉と、資料ページの「共有する」を追加。v11（2026-11-28）v11 で資料ページ〈shiryo.html〉と実績の欄のタップを計測。このファイルは資料ページでも読み込む。v10 は 2026-11-26。v10 でメールアドレスの確認欄と、送信前の確認画面を追加。v9 で「PRの目的」「写真素材の有無」を必須に。v3 は上の3段の進み具合〈ご連絡先・PRの内容・ご確認事項〉を表示）
+/* 「もしも地図」PR投稿フォーム v13（2026-11-29。v13 で Instagram のアプリ内ブラウザーでは DM ボタンをアプリのプロフィールへ〈instagram://〉。v12（2026-11-29）v12 で「相談」の入口〈短い相談フォーム・Instagram の DM〉と、資料ページの「共有する」を追加。v11（2026-11-28）v11 で資料ページ〈shiryo.html〉と実績の欄のタップを計測。このファイルは資料ページでも読み込む。v10 は 2026-11-26。v10 でメールアドレスの確認欄と、送信前の確認画面を追加。v9 で「PRの目的」「写真素材の有無」を必須に。v3 は上の3段の進み具合〈ご連絡先・PRの内容・ご確認事項〉を表示）
  * 書きかえるのは CONFIG の3つだけ（設定手順書を参照）。XXXX のままの所は読み込まない／送らない（試しの動き）。
  * 計測に送るのは「どの項目か」だけ。入力された文字は GA4 にも Clarity にも送らない。
  *
@@ -19,7 +19,7 @@
  *   doc_share             資料ページの「この資料を共有する」  method（share＝共有の画面で送った / share_cancel / copy＝URL をコピー / show＝URL を表示）
  *   consult_click         資料ページから「まずは相談する」を押した   where（doc_bottom）
  *   consult_open          相談フォームを開いた         where（form＝フォームのボタン / doc_link＝資料ページから #consult で来た）
- *   consult_dm            「Instagram の DM で相談する」を押した  where（form）
+ *   consult_dm            「Instagram の DM で相談する」を押した  where（form）, how（app＝アプリのプロフィールへ / web＝ig.me の DM へ）
  *   consult_field_start   相談フォームの欄に初めてさわった
  *   consult_submit        相談を送信した               topics（cost,timing,effect,content,other のうち選んだもの）, has_message（0/1）
  *   consult_submit_success / consult_submit_fail（reason）
@@ -117,6 +117,7 @@
     var p = { page: PAGE };
     if (a.getAttribute('data-where')) p.where = a.getAttribute('data-where');
     if (a.getAttribute('data-reel')) p.reel = a.getAttribute('data-reel');
+    if (a.getAttribute('data-how')) p.how = a.getAttribute('data-how');
     track(a.getAttribute('data-track'), p);
   });
   // ------------------------------------------------------------ v12：資料ページの「この資料を共有する」（社内で回してもらう用。共有先で開くと src=share になる）
@@ -316,6 +317,23 @@
       .catch(function (e) { clearTimeout(timer); throw (e && e.name === 'AbortError') ? new Error('timeout') : e; });
   }
 
+  // ------------------------------------------------------------ v13：DM ボタン。Instagram のアプリ内ブラウザーでは ig.me がブラウザーの中で開いてしまうので、
+  // アプリのプロフィール（instagram://user）へ切りかえる。アプリに移らなかったときは、1.5秒後にウェブのプロフィールを開く
+  var IG = /Instagram/i.test(navigator.userAgent || '');
+  var DM_WEB = 'https://ig.me/m/moshimo_chizu', DM_APP = 'instagram://user?username=moshimo_chizu', PROFILE_WEB = 'https://www.instagram.com/moshimo_chizu/';
+  Array.prototype.forEach.call(document.querySelectorAll('.cs-dm'), function (a) {
+    a.setAttribute('data-how', IG ? 'app' : 'web');
+    if (!IG) return;
+    a.setAttribute('href', DM_APP); a.removeAttribute('target');
+    a.addEventListener('click', function () {
+      var left = false, mark = function () { left = true; };
+      window.addEventListener('pagehide', mark, { once: true });
+      document.addEventListener('visibilitychange', function () { if (document.hidden) left = true; }, { once: true });
+      setTimeout(function () { if (!left && !document.hidden) location.href = PROFILE_WEB; }, 1500);
+    });
+  });
+  var dmNote = document.getElementById('cs-dm-note'); if (dmNote && IG) dmNote.hidden = false;
+
   // ------------------------------------------------------------ v12：相談フォーム（お名前・メール・聞きたいこと・ご相談内容。確認画面なしで送る）
   var cForm = document.getElementById('consult-form');
   var cOpen = document.getElementById('cs-open');
@@ -369,7 +387,7 @@
       consultDone();
     }).catch(function (err) {
       track('consult_submit_fail', { reason: ((err && err.message) || 'unknown').slice(0, 60) });
-      eSub.innerHTML = '送信できませんでした。お手数ですが、<a href="https://ig.me/m/moshimo_chizu" target="_blank" rel="noopener">Instagram の DM</a> からご相談ください。';
+      eSub.innerHTML = '送信できませんでした。お手数ですが、' + (IG ? '<a href="' + DM_APP + '">Instagram アプリのプロフィール</a>の［メッセージ］' : '<a href="' + DM_WEB + '" target="_blank" rel="noopener">Instagram の DM</a> ') + 'からご相談ください。';
     }).then(function () {
       cSending = false; btn.disabled = false; label.textContent = '相談を送信する';
     });
