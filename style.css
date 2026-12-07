@@ -26,6 +26,12 @@ body { font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP"
 #intro { text-align: center; padding-top: 22px }
 h1 { font-size: 26px; font-weight: 800; line-height: 1.45; letter-spacing: .02em; word-break: auto-phrase }
 .lead { max-width: 560px; margin: 14px auto 0; font-size: 15px; line-height: 1.85; color: #3a4048; word-break: auto-phrase }
+/* 運営会社（v22、2026-12-07）：シンプルに。上下の細い線のあいだに、ふつうの太さの字で1行（項目名は灰色）。太字・枠・地は使わない */
+.org { display: flex; justify-content: center; max-width: 560px; margin: 20px auto 0; padding: 10px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font-size: 13px; font-weight: 400; line-height: 1.7; text-align: left }
+.org div { display: flex; gap: 10px; align-items: baseline }
+.org div + div { margin-left: 20px; padding-left: 20px; border-left: 1px solid var(--line) }
+.org dt { color: var(--sub) }
+.org dd { color: var(--label) }
 
 /* 要点：参考画像の「保存した学歴」の行と同じ、淡い灰色の帯に小さな見出し＋太い値 */
 .facts { list-style: none; margin-top: 24px; background: var(--panel); border-radius: 6px; display: grid; grid-template-columns: 206px 1fr; grid-template-rows: auto auto; text-align: left }
@@ -206,6 +212,9 @@ button.ghost:hover { background: #f2f6fc; box-shadow: none; transform: none }
   #intro { padding-top: 22px }
   h1 { font-size: 19px }
   .lead { font-size: 14px; line-height: 1.85; text-align: left; margin-top: 14px }
+  .org { flex-direction: column; margin-top: 16px; padding: 9px 0; font-size: 12.5px }   /* スマホは2行（項目名の幅をそろえる） */
+  .org div + div { margin-left: 0; padding-left: 0; border-left: 0 }
+  .org dt { flex: none; width: 4.6em }
   .facts { grid-template-columns: 1fr; grid-template-rows: none; border-radius: 6px; margin-top: 22px }
   .facts li, .facts .price { grid-row: auto; flex-direction: row; justify-content: flex-start; align-items: baseline; gap: 12px; padding: 13px 16px; border-right: 0 }
   .facts li + li { border-top: 1px solid #e3e5ea }

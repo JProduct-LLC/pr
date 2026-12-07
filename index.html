@@ -1,6 +1,9 @@
 <!doctype html>
 <!-- 「もしも地図」PR投稿 お申し込みフォーム v3（2026-11-26）
      Google フォーム https://forms.gle/fiJJjuhbwCjKRzpf7 と同じ中身の自前ページ。
+     v22（2026-12-07）：月間の数字をユーザーのアプリのダッシュボード（30日間、12-07 16:24）に：閲覧数 30,235,452→3,023万回・閲覧者 9,151,123→915万（切り捨て）。6本と最高 392万はウェブ版（12-07）のまま。運営会社の欄をシンプルに（ユーザー「もっとシンプルでいい、太字も使わないで」）：枠と地をやめ、上下の細い線のあいだに ふつうの太さの字で1行。読み込みの印を ?v=22 に。
+     v21（2026-12-07）：月間再生数を 2,879万回に（ユーザー「2,879万回再生のはず」。ウェブ版インサイトの 2,650万より多い＝アプリの数字と見る）。ほかの数字は 12-07 のウェブ版のまま。運営会社の欄を、細い線の枠の2ますにデザインし直し（ユーザー「もう少しデザイン的に」）。読み込みの印を ?v=21 に。
+     v20（2026-12-07）：数字を 12-07 の Instagram ウェブ版インサイト（過去30日）に：月間再生 2,650万・リーチ 839.7万→839万・最高 392万。6本は同じ顔ぶれ：岩手 392.6万・橋 295.9万・千葉 218.3万・好き 153万・山梨 110.1万・しまなみ 101.8万。フォロワー属性は 12-03 のアプリの画面のまま（ウェブ版に無い）。冒頭の文の下に会社情報（運営：JProduct LLC／事業内容：WEB開発・子どもの食事支援事業。ユーザー指示）。読み込みの印を ?v=20 に。
      v19（2026-12-03）：6本を入れかえ（ユーザー指示：多い順、海岸線とサンタは入れず山梨としまなみを入れる）：岩手 385.7万・橋 239.0万・千葉 183.0万・好き 141.2万・山梨 103.1万・しまなみ 97.5万（12-03 8時の所有者インサイト、切り捨て）。最高 385万。海の水 131.2万・北海道 77.8万は入れていない。読み込みの印を ?v=19 に。v18（2026-12-03）：月間の再生数・リーチをアプリの画面（12-03、30日間）に：2,263万回・766万。読み込みの印を ?v=18 に。v17（2026-11-29）：Instagram のアプリ内ブラウザーでは、DM ボタンを instagram://user?username=moshimo_chizu（アプリのプロフィール）に切りかえ、［メッセージ］からの案内を出す。v16（2026-11-29）：実績を 11-29 の Instagram インサイト（過去30日）に：月間再生 1,330万回・リーチ 536万・最高 368万回。リールの6本目「日本の中に小さい日本」を外し「山梨県が、山に囲まれすぎている」（85.0万回、5番目）を入れた。v15（2026-11-29）：料金の下に「まずはご相談だけでも承ります（無料）」の枠（短い相談フォーム＋Instagram の DM）を追加。読み込みの印を ?v=15 に。v14（2026-11-28）：Instagram のアプリ内ブラウザーが古い style.css を使いつづけて崩れたので、style.css と form.js の読み込みに ?v=14 をつけた（直すたびに数字を上げる）。v13（2026-11-28）：月間の再生数・リーチをアプリのダッシュボードの数字に。v12（2026-11-28）：実績の数字を 11-28 の Instagram インサイトに更新。v11（2026-11-28）：冒頭に「はじめにご覧ください」の資料ページ（shiryo.html）への案内と、これまでの実績（数字3つ・リール6本）を追加。v10：メールアドレスの確認欄と、送信前の確認画面を追加。v9：「PRの目的」「写真素材の有無」を必須に。v8：角の丸みをさらに少し控えめに。v7：角の丸みを控えめに・テキストエリアの大きさ固定・入力例を表示。v6：アクセントを青に・入力欄の字を小さく（iPhone の入力時の拡大は maximum-scale=1 で止める。指での拡大は iOS では効く）・スマホの余白を広く。v5：背景を一色・PC の要点を2列・スマホの字を小さく。v4：色をアイコンの緑と灰青に（ユーザー「色味は Instagram に寄せるのはやめて」）。v3：ユーザーの参考画像（2色の背景＋白いカード＋上の3段の進み具合＋2列の入力欄）の組み方に寄せた。色は PR資料のまま
      設定（GA4 の測定 ID・Clarity のプロジェクト ID・送信先）は form.js の CONFIG だけを書きかえる -->
 <html lang="ja">
@@ -12,7 +15,7 @@
 <title>「もしも地図」PR投稿　お申し込みフォーム</title>
 <meta name="description" content="Instagram アカウント「もしも地図」のPR投稿のお申し込みフォームです。">
 <link rel="icon" href="icon.jpg">
-<link rel="stylesheet" href="style.css?v=19">
+<link rel="stylesheet" href="style.css?v=22">
 </head>
 <body>
 
@@ -25,6 +28,10 @@
   <section id="intro">
     <h1>「もしも地図」PR投稿<br>お申し込みフォーム</h1>
     <p class="lead">Instagram アカウント「もしも地図」（@moshimo_chizu）の、PR投稿のお申し込みフォームです。お店・施設・地域などを、30秒前後の地図動画（リール）でご紹介します。</p>
+    <dl class="org">
+      <div><dt>運営</dt><dd>JProduct LLC</dd></div>
+      <div><dt>事業内容</dt><dd>WEB開発・子どもの食事支援事業</dd></div>
+    </dl>
 
     <a class="firstlook" href="shiryo.html" data-track="doc_click" data-where="banner">
       <img src="img/shiryo_thumb.jpg" alt="" width="300" height="424">
@@ -39,19 +46,19 @@
     <div class="proof">
       <h2 class="proof-h">これまでの実績</h2>
       <ul class="kpi">
-        <li><b>2,263<i>万</i><small>回</small></b><span>月間再生数（直近30日）</span></li>
-        <li><b>766<i>万</i></b><span>月間リーチ（アカウント数）</span></li>
-        <li><b>385<i>万</i><small>回</small></b><span>1投稿あたりの最高再生数</span></li>
+        <li><b>3,023<i>万</i><small>回</small></b><span>月間再生数（直近30日）</span></li>
+        <li><b>915<i>万</i></b><span>月間リーチ（アカウント数）</span></li>
+        <li><b>392<i>万</i><small>回</small></b><span>1投稿あたりの最高再生数</span></li>
       </ul>
       <ul class="reels">
-        <li><a href="https://www.instagram.com/reel/DgMI2AjCwnR/" target="_blank" rel="noopener" data-track="reel_click" data-reel="iwate"><img src="img/iwate.jpg" alt="岩手県がデカすぎる" width="360" height="640" loading="lazy"><b>385.7<i>万</i><small>回</small></b></a></li>
-        <li><a href="https://www.instagram.com/reel/DgZ0v4yTWgN/" target="_blank" rel="noopener" data-track="reel_click" data-reel="hashi"><img src="img/hashi.jpg" alt="四国と九州に、橋がない理由" width="360" height="640" loading="lazy"><b>239.0<i>万</i><small>回</small></b></a></li>
-        <li><a href="https://www.instagram.com/reel/DgWXxSyzgps/" target="_blank" rel="noopener" data-track="reel_click" data-reel="chiba"><img src="img/chiba.jpg" alt="千葉県は、ほぼ島" width="360" height="640" loading="lazy"><b>183.0<i>万</i><small>回</small></b></a></li>
-        <li><a href="https://www.instagram.com/reel/Df8nkQri0rJ/" target="_blank" rel="noopener" data-track="reel_click" data-reel="suki"><img src="img/suki.jpg" alt="47都道府県の方言で「好き」" width="360" height="640" loading="lazy"><b>141.2<i>万</i><small>回</small></b></a></li>
-        <li><a href="https://www.instagram.com/reel/DgSEze4ztYy/" target="_blank" rel="noopener" data-track="reel_click" data-reel="yamanashi"><img src="img/yamanashi.jpg" alt="山梨県が、山に囲まれすぎている" width="360" height="640" loading="lazy"><b>103.1<i>万</i><small>回</small></b></a></li>
-        <li><a href="https://www.instagram.com/reel/DfwlUwfTBtY/" target="_blank" rel="noopener" data-track="reel_click" data-reel="shimanami"><img src="img/shimanami.jpg" alt="もしも自転車で海をわたったら？" width="360" height="640" loading="lazy"><b>97.5<i>万</i><small>回</small></b></a></li>
+        <li><a href="https://www.instagram.com/reel/DgMI2AjCwnR/" target="_blank" rel="noopener" data-track="reel_click" data-reel="iwate"><img src="img/iwate.jpg" alt="岩手県がデカすぎる" width="360" height="640" loading="lazy"><b>392.6<i>万</i><small>回</small></b></a></li>
+        <li><a href="https://www.instagram.com/reel/DgZ0v4yTWgN/" target="_blank" rel="noopener" data-track="reel_click" data-reel="hashi"><img src="img/hashi.jpg" alt="四国と九州に、橋がない理由" width="360" height="640" loading="lazy"><b>295.9<i>万</i><small>回</small></b></a></li>
+        <li><a href="https://www.instagram.com/reel/DgWXxSyzgps/" target="_blank" rel="noopener" data-track="reel_click" data-reel="chiba"><img src="img/chiba.jpg" alt="千葉県は、ほぼ島" width="360" height="640" loading="lazy"><b>218.3<i>万</i><small>回</small></b></a></li>
+        <li><a href="https://www.instagram.com/reel/Df8nkQri0rJ/" target="_blank" rel="noopener" data-track="reel_click" data-reel="suki"><img src="img/suki.jpg" alt="47都道府県の方言で「好き」" width="360" height="640" loading="lazy"><b>153.0<i>万</i><small>回</small></b></a></li>
+        <li><a href="https://www.instagram.com/reel/DgSEze4ztYy/" target="_blank" rel="noopener" data-track="reel_click" data-reel="yamanashi"><img src="img/yamanashi.jpg" alt="山梨県が、山に囲まれすぎている" width="360" height="640" loading="lazy"><b>110.1<i>万</i><small>回</small></b></a></li>
+        <li><a href="https://www.instagram.com/reel/DfwlUwfTBtY/" target="_blank" rel="noopener" data-track="reel_click" data-reel="shimanami"><img src="img/shimanami.jpg" alt="もしも自転車で海をわたったら？" width="360" height="640" loading="lazy"><b>101.8<i>万</i><small>回</small></b></a></li>
       </ul>
-      <p class="proof-note">Instagram での再生回数（2026年12月3日時点）。いずれも通常の投稿で、PR投稿ではありません。画像を押すと実際の投稿が開きます。</p>
+      <p class="proof-note">Instagram での再生回数（2026年12月7日時点）。いずれも通常の投稿で、PR投稿ではありません。画像を押すと実際の投稿が開きます。</p>
     </div>
 
     <ul class="facts">
@@ -238,6 +245,6 @@
   <p>このページでは、使いやすさの改善のために Google アナリティクスと Microsoft Clarity を利用しています。ご記入の内容がこれらに送られることはありません。</p>
   <p class="c">© もしも地図</p>
 </footer>
-<script src="form.js?v=19"></script>
+<script src="form.js?v=22"></script>
 </body>
 </html>
